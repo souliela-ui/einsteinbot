@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Test Chatbot Salesforce</title>
+    <style>
+      :root {
+        --bg: #0f172a; /* slate-900 */
+        --card: #111827; /* gray-900 */
+        --text: #e5e7eb; /* gray-200 */
+        --muted: #94a3b8; /* slate-400 */
+        --accent: #22d3ee; /* cyan-400 */
+      }
+      html, body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background: radial-gradient(1200px 800px at 80% -10%, rgba(34,211,238,.15), transparent 60%),
+                    radial-gradient(900px 600px at 10% 110%, rgba(99,102,241,.12), transparent 60%),
+                    var(--bg);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+      .card {
+        width: min(720px, 95vw);
+        background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+        border: 1px solid rgba(255,255,255,.08);
+        border-radius: 24px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.35);
+        padding: 28px;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-weight: 700;
+        letter-spacing: .2px;
+      }
+      p { color: var(--muted); }
+      code, .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      .steps { margin: 18px 0 0; padding: 0; list-style: decimal inside; }
+      .steps li { margin: 8px 0; }
+      .pill {
+        display: inline-block; border: 1px solid rgba(255,255,255,.18); padding: 6px 10px; border-radius: 999px; margin-top: 10px;
+        background: rgba(255,255,255,.04);
+      }
+      .footer { margin-top: 18px; font-size: 13px; color: var(--muted); }
+      .footer a { color: var(--accent); text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>Page de test – Chatbot Salesforce</h1>
+      <p>
+        Cette page statique est prête pour intégrer le <span class="mono">snippet</span> Salesforce (Embedded Service Chat ou Messaging for Web).
+        Déployez-la gratuitement (GitHub Pages, Netlify, Vercel, etc.) puis testez votre bot.
+      </p>
+
+      <ol class="steps">
+        <li>
+          <strong>Côté Salesforce</strong>: générez le code d'intégration.
+          <ul>
+            <li>Pour <em>Embedded Service Chat</em> (avec Einstein Bot): <span class="mono">Setup ▸ Embedded Service ▸ Deployments</span> → <em>Get Code</em>.</li>
+            <li>Pour <em>Messaging for In‑App & Web</em>: <span class="mono">Setup ▸ Messaging ▸ In‑App & Web</span> → votre canal Web → <em>Install snippet</em>.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>Autorisez votre domaine de test</strong> dans Salesforce (CSP Trusted Sites, CORS et Domaines autorisés de l'Embedded Service si nécessaire), par ex. <span class="mono">https://votre-user.github.io</span>.
+        </li>
+        <li>
+          <strong>Collez le snippet</strong> Salesforce ci‑dessous juste avant <span class="mono">&lt;/body&gt;</span>.
+        </li>
+        <li>
+          <strong>Publiez</strong> cette page sur l'hébergeur gratuit de votre choix, puis actualisez pour voir le lanceur de chat.
+        </li>
+      </ol>
+
+      <div class="pill">Conseil: gardez ce fichier en <span class="mono">index.html</span> à la racine d'un dépôt GitHub pour GitHub Pages.</div>
+
+      <p class="footer">
+        Besoin d'ajuster la position/les couleurs du lanceur ? Utilisez les options du snippet généré (ex. <span class="mono">embedded_svc.settings</span>) ou ajoutez un peu de CSS personnalisé.
+      </p>
+    </main>
+
+    <!-- 🔽🔽🔽 COLLEZ ICI VOTRE SNIPPET SALESFORCE (exemples) 🔽🔽🔽 -->
+
+<script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+
+			embeddedservice_bootstrap.init(
+				'00Dbg000004a6nl',
+				'Messaging_Deployment',
+				'https://m1906--envlso2025.sandbox.my.site.com/ESWMessagingDeployment1725955508093',
+				{
+					scrt2URL: 'https://m1906--envlso2025.sandbox.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://m1906--envlso2025.sandbox.my.site.com/ESWMessagingDeployment1725955508093/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+
+    <!-- 🔼🔼🔼 FIN ZONE SNIPPET 🔼🔼🔼 -->
+
+  </body>
+</html>
